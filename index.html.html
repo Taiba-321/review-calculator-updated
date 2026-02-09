@@ -1,0 +1,167 @@
+<style>
+.review-card{
+  max-width:700px;
+  margin:auto;
+  background:#ffffff;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 15px 40px rgba(0,0,0,.15);
+  font-family:Arial, sans-serif;
+}
+
+/* Header */
+.review-header{
+  background:linear-gradient(135deg,#6a1b9a,#8e24aa);
+  color:#ffffff;
+  padding:25px;
+}
+
+/* Reviews and Rating text */
+.review-header small{
+  font-size:14px;
+  opacity:.9;
+  color:#ffffff;
+}
+
+/* Calculator heading — hamesha white */
+.review-header h1{
+  margin:0;
+  font-size:36px;
+  color:#ffffff;
+}
+
+/* hover par bhi white hi rahe */
+.review-header h1:hover{
+  color:#ffffff;
+}
+
+/* Body */
+.review-body{
+  padding:25px;
+}
+
+.review-body h4{
+  margin-bottom:20px;
+  font-weight:600;
+}
+
+.review-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.review-body label{
+  font-size:13px;
+  color:#666;
+}
+
+.review-body input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  margin-top:5px;
+}
+
+.review-body input:focus{
+  outline:none;
+  border-color:#8e24aa;
+}
+
+/* Button */
+.calc-btn{
+  margin-top:20px;
+  background:#8e24aa;
+  color:#ffffff;
+  border:none;
+  padding:12px 25px;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.calc-btn:hover{
+  background:#6a1b9a;
+}
+
+/* Result */
+.result{
+  margin-top:25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#666;
+}
+
+.result span{
+  background:#8e24aa;
+  color:#ffffff;
+  padding:6px 12px;
+  border-radius:8px;
+  font-weight:bold;
+}
+</style>
+
+<div class="review-card">
+  <div class="review-header">
+    <small>Reviews and Rating</small>
+    <h1>Calculator</h1>
+  </div>
+
+  <div class="review-body">
+    <h4>PLEASE INPUT YOUR CURRENT REVIEWS:</h4>
+
+    <div class="review-grid">
+      <div>
+        <label>NUMBER OF 1 STAR RATINGS</label>
+        <input type="number" id="one">
+      </div>
+      <div>
+        <label>NUMBER OF 2 STAR RATINGS</label>
+        <input type="number" id="two">
+      </div>
+      <div>
+        <label>NUMBER OF 3 STAR RATINGS</label>
+        <input type="number" id="three">
+      </div>
+      <div>
+        <label>NUMBER OF 4 STAR RATINGS</label>
+        <input type="number" id="four">
+      </div>
+    </div>
+
+    <div style="margin-top:15px">
+      <label>NUMBER OF 5 STAR RATINGS</label>
+      <input type="number" id="five">
+    </div>
+
+    <button class="calc-btn" onclick="calc()">CALCULATE</button>
+
+    <div class="result">
+      <div>TOTAL RAW SCORE:</div>
+      <span id="score">0</span>
+    </div>
+
+    <div class="result">
+      <div>TOTAL NUMBER OF REVIEWS:</div>
+      <span id="total">0</span>
+    </div>
+  </div>
+</div>
+
+<script>
+function calc(){
+  let o=+one.value||0,
+      t=+two.value||0,
+      th=+three.value||0,
+      f=+four.value||0,
+      fi=+five.value||0;
+
+  let total=o+t+th+f+fi;
+  let score=o*1+t*2+th*3+f*4+fi*5;
+
+  document.getElementById("total").innerText=total;
+  document.getElementById("score").innerText=score;
+}
+</script>
